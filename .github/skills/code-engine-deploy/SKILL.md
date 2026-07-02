@@ -222,7 +222,7 @@ The assistant should respond with your Docker or Podman version.
 | Tools show `undefined` | Run Diagnostics (extension sidebar) or check `tools/list` in [MCP Inspector](https://github.com/modelcontextprotocol/inspector) |
 | `Cannot find module` | Use `npx -y code-engine-mcp-server@latest` or build: `npm install && npm run build` |
 | `node` not found | Node.js 18+ required — install from [nodejs.org](https://nodejs.org) |
-| App stuck `no_revision_ready` | `ce_refresh_icr_pull_secret` then re-deploy; see [MCP_INSPECTOR_TROUBLESHOOTING.md](../../../docs/MCP_INSPECTOR_TROUBLESHOOTING.md) |
+| App stuck `no_revision_ready` | `ce_refresh_icr_pull_secret` then re-deploy; see [MCP Inspector Troubleshooting](https://github.com/markusvankempen/code-engine-mcp-server/blob/main/docs/MCP_INSPECTOR_TROUBLESHOOTING.md) |
 | Remote slow first request | Normal — remote scales to zero, wake-up ~5s |
 
 ### Security Checklist
@@ -387,7 +387,7 @@ proc_setup_custom_domain(project_id, app_name, domain, tls_cert_file, tls_key_fi
 
 Experimental v0.1 signed receipts for selected MCP actions. **Off by default.**
 
-**Chat prompt guide:** [provenance-addon/PROVENANCE-CHAT-COMMANDS.md](../../provenance-addon/PROVENANCE-CHAT-COMMANDS.md)
+**Chat prompt guide:** [provenance-addon/PROVENANCE-CHAT-COMMANDS.md](https://github.com/markusvankempen/code-engine-mcp-server/blob/main/provenance-addon/PROVENANCE-CHAT-COMMANDS.md)
 
 When the user asks for provenance-backed work:
 
