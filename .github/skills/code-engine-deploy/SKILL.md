@@ -327,6 +327,16 @@ The assistant should respond with your Docker or Podman version.
 | `proc_build_push_deploy` | **Full pipeline**: build → tag → login → push → deploy app → wait for ready. Use this for end-to-end deployments. |
 | `proc_setup_custom_domain` | Set up a custom domain with TLS on an existing app |
 
+### Activity Dashboard (v1.4.0 — observability, not deploy)
+
+| Surface | Purpose |
+|---------|---------|
+| VS Code command | **IBM Code Engine MCP: Open MCP Activity Dashboard** |
+| Dev repo | `npm run dashboard` → http://localhost:8767/ |
+| Event log | `dashboard/activity/live/events.jsonl` when `MCP_ACTIVITY_ENABLED=true` |
+
+Enable in MCP env before deploy so the user can watch `proc_build_push_deploy` step-by-step. If the dashboard is empty, verify MCP server env (not chat), restart MCP, and check **Show all activity** was not cleared.
+
 ---
 
 ## Standard Deployment Workflow
