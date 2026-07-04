@@ -1,6 +1,6 @@
 # IBM Code Engine MCP — VS Code Extension
 
-> **v1.5.0** — Same release as `code-engine-mcp-server@1.5.0`: **Projects & Resources Tree View** in the sidebar (projects → apps, jobs, builds, secrets, config maps with inline Open/Logs/Events/Restart/Delete actions), Activity sidebar view, and 8 new operational tools (system events, build-run logs, app restart, job resubmit/cancel, project quotas).
+> **v1.5.0** — Same release as `code-engine-mcp-server@1.5.0`: **Code Engine Resource Tree** in the sidebar (projects → apps, jobs, builds, secrets, config maps with inline Open/Logs/Events/Restart/Delete actions), Activity sidebar view, and 8 new operational tools (system events, build-run logs, app restart, job resubmit/cancel, project quotas).
 
 Deploy containerised apps to **IBM Code Engine** using natural language. This extension wires up the `code-engine-mcp-server` as an [MCP](https://modelcontextprotocol.io) server so any AI assistant running in your IDE (GitHub Copilot, Cline, Cursor, etc.) can build images, push them to IBM Container Registry, and deploy apps — all from a chat prompt.
 
@@ -23,9 +23,9 @@ Once configured, you can talk to your AI assistant and say things like:
 
 The assistant calls the MCP tools behind the scenes — no CLI commands to remember.
 
-### Projects & Resources Tree (v1.5.0)
+### Code Engine Resource Tree (v1.5.0)
 
-The **IBM Code Engine** sidebar now includes a native **Projects & Resources** tree:
+The **IBM Code Engine** sidebar now includes a native **Code Engine Resource Tree**:
 
 - Browse your **projects** and expand each to see its **applications, jobs, builds, secrets, and config maps**.
 - Apps show a status dot (🟢 ready / 🟡 pending); click an app to open its URL in the browser.
@@ -35,7 +35,7 @@ The **IBM Code Engine** sidebar now includes a native **Projects & Resources** t
   - **Job / Secret / Config Map** — Delete
 - Use the **Refresh** button in the tree title bar to reload; the tree also refreshes automatically when you change your API key.
 
-You can reveal the tree from **Setup & Diagnostics → Projects & Resources Tree**, or via **IBM Code Engine MCP: Show Quick Menu → Open Projects & Resources Tree**.
+You can reveal the tree from **Setup & Diagnostics → Code Engine Resource Tree**, or via **IBM Code Engine MCP: Show Quick Menu → Open Code Engine Resource Tree**.
 
 ### Watch it live (v1.4.0)
 
