@@ -10,7 +10,7 @@ Also: deploy to code engine, ibm ce mcp, ai deploy containers, copilot mcp serve
 
 **MCP server for IBM Code Engine — build, push, and deploy containers from Cursor, Copilot, Claude, and Cline using natural language.**
 
-> **Current release: v1.5.0** — Code Engine Resource Tree in the sidebar (apps, jobs, builds, secrets, config maps with inline actions), Activity sidebar view, plus 8 new operational tools (events, build-run logs, app restart, job resubmit/cancel, project quotas).
+> **Current release: v1.6.0** — Operator Web Desk UI (`/admin`, `/tools`, `/health`, `/test`, `/log`, `/help`, `/clients/`), 108 tools across 17 groups, streamable HTTP (`/mcp`) & SSE (`/sse`) transports, structured outputs with next-step hints, idempotency keys, Data Lab sample deployments, live system diagnostics & restart controls, and full SEP-2640 Skills compliance.
 
 **Search terms:** `code-engine-mcp` · `ibm-code-engine` · `ibm-cloud` · `ibm-container-registry` · `mcp-server` · `model-context-protocol` · `cursor` · `github-copilot` · `claude-desktop` · `cline` · `docker` · `podman` · `serverless` · `container-deployment` · `typescript` · `npx` · `ai-agents` · `devops` · `cloud-native` · `watsonx-orchestrate`
 
@@ -22,7 +22,7 @@ Also: deploy to code engine, ibm ce mcp, ai deploy containers, copilot mcp serve
 ---
 
 [![MCP](https://img.shields.io/badge/MCP-Server-blue)](https://github.com/markusvankempen/code-engine-mcp-server)
-[![Release](https://img.shields.io/badge/release-v1.5.0-blue)](https://github.com/markusvankempen/code-engine-mcp-server/blob/main/CHANGELOG.md#150---2026-07-04)
+[![Release](https://img.shields.io/badge/release-v1.6.0-blue)](https://github.com/markusvankempen/code-engine-mcp-server/blob/main/CHANGELOG.md#160---2026-12-11)
 [![IBM Cloud](https://img.shields.io/badge/IBM%20Cloud-Code%20Engine-1261FE)](https://cloud.ibm.com/codeengine/overview)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18-339933?logo=nodedotjs&logoColor=white)](#prerequisites)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://github.com/markusvankempen/code-engine-mcp-server/blob/main/LICENSE)
@@ -414,6 +414,85 @@ All requests must be authenticated. Credentials are not stored on the server; th
 | **Streamable HTTP** | `POST` | `/sse` | Modern MCP transport. Returns the session endpoint. |
 | **Standard SSE** | `GET` | `/sse` | Legacy EventSource transport. |
 | **Messaging** | `POST` | `/message` | Send JSON-RPC messages (requires `sessionId` query param). |
+
+---
+
+## 🧭 Operator Desk, Groups & Extensions (v1.6.0)
+
+The server now follows the same reference architecture as the other MCP servers in this family. Existing tools and stdio configs keep working.
+
+**Transports.** `MCP_TRANSPORT=stdio` (default), `http` (streamable HTTP at `/mcp`), or `sse` (`/sse` + `/message`). HTTP binds to `127.0.0.1:8080` by default. `Host` and `Origin` headers are checked, so a web page cannot drive a local server.
+
+```bash
+MCP_TRANSPORT=http ADMIN_PASSWORD='choose-a-long-password' npx code-engine-mcp-server
+# desk: http://127.0.0.1:8080/health  /tools  /test  /help  /admin  /log  /clients/
+```
+
+**What was added**
+
+| Area | Detail |
+| :--- | :--- |
+| Tool metadata | Every tool has `annotations` (read-only, destructive, idempotent, open-world), an `outputSchema`, and `structuredContent` with a `next` hint. |
+| Groups (SEP-2084) | 17 groups such as `apps-read`, `apps-write`, `jobs-write`, `config-write`, `workflows`. A client that declares the groups extension sees only `describe_server` and `get_schema` in `tools/list`, then calls `groups/list` and `groups/get`. |
+| Resources, prompts, skills | `ce://projects`, `ce://runtime`, `schema://tools`, templates `ce://projects/{project}[/apps]`; prompts `deploy_container_to_code_engine`, `diagnose_failing_app`, `review_project_costs`; skills via `skills/list` and `skills/get`. |
+| Failure classes | Failed calls carry `io.modelcontextprotocol/toolFailure` metadata: class, code, correlation id, retry guidance. |
+| Auth modes | `off` (default), `write`, `all`. Scopes: `read`, `write`, `admin`. Admin tools (`set_auth_mode`, `issue_api_key`, `update_settings`, ...) need an admin credential even when auth is off. |
+| Idempotency | `ce_create_*` and `icr_create_namespace` accept `idempotency_key` (8-128 chars). A repeat with the same key and arguments returns the first result, marked `idempotent_replay`. Failures are not cached. The cache is in memory and per server process. |
+| Events, timers, tasks | `events/list`, `events/poll`, `events/stream`, webhooks, optional MQTT publishing, and `tasks/*` for long calls. |
+| Operator tools | `describe_server`, `get_schema`, `get_settings`, `update_settings`, users, API keys, `set_tool_gate`, `generate_traffic`, timers, `set_events`, `set_mqtt`. |
+
+**Credentials.** Set `ADMIN_USERNAME` (default `admin`) and `ADMIN_PASSWORD`. There is no default password: without `ADMIN_PASSWORD` nobody can sign in as admin. A stdio server presents `MCP_API_KEY`, or `MCP_USERNAME` and `MCP_PASSWORD`, to itself. `MCP_ALLOWED_HOSTS` adds accepted `Host` values when you publish the server behind a proxy. Terminate TLS in front of any non-loopback deployment.
+
+**Tests without IBM Cloud access**
+
+```bash
+npm run build
+npm run test:tools        # registration, groups, auth, HTTP extensions
+npm run test:idempotency  # create replay against a local fixture (CODE_ENGINE_BASE_URL, loopback only)
+npm run test:protocol     # ~40 checks: initialize, tools/list, groups, resources, prompts, skills, TTL, server card
+npm run test:ops          # ~60 checks: users, keys, auth modes, gates, settings without secrets, MQTT validation
+npm run test:events       # ~55 checks: event stream, timers, poll cursors, webhooks, tasks
+npm run test:errors       # ~190 checks: every failure names the cause and the fix
+npm run test:desk         # ~195 checks: every desk page, form, export/import, lock, extension switch, Try call, lab deploy/remove
+npm run test:all          # build + every suite above
+npm run dev:desk          # the desk on 127.0.0.1:8080 against a fake IBM Cloud, random admin password printed once
+```
+
+**Web Desk features & Screenshots**
+
+| Feature | Where | Description |
+| :--- | :--- | :--- |
+| **Dark Theme by Default** | Header picker (Dark / Light / Project) | Clean modern theme matching the reference architecture across all desk and client views |
+| **Run a Tool & Gates** | `/admin#run` & `/admin#gates` | Interactive JSON argument runner, access tiers, per-tool scope overrides, and lock controls |
+| **Tools Explorer** | `/tools` | Live catalog of all 108 tools, groups, prompts, resources, skills, and inline **Try** executor |
+| **Data Lab Samples** | `/admin#samples` | Deploy, verify, or teardown sample applications to IBM Code Engine with live logs |
+| **System Diagnostics** | `/admin#system` | Real-time CPU/load, memory/heap, disk usage diagnostics, and server restart/stop actions |
+| **Extension Switchboard** | `/admin#extensions` | Toggle groups, server cards, skills, TTL caching, and background tasks |
+| **Desk Lock / Security** | `/admin#security` | Lock the desk so every page needs sign-in (`MCP_UI_AUTH=1` starts locked) |
+| **Log Stream & Audit** | `/log` | Live JSON-RPC event stream, audit trail, counters, trace, and expandable error details |
+| **Live Self Check** | `/test` (`?format=json`) | Automated protocol, endpoint, and tool sanity check for scripts and operators |
+| **Docs & Reference** | `/help` | In-browser documentation of every tool, endpoint, environment variable, and role |
+| **Client Hub** | `/clients/` | Interactive showcase for web, terminal, and agent client integrations |
+
+#### Web Desk Screenshots
+
+##### 1. Health & Server Status (`/health`)
+![Code Engine MCP Server Health View](docs/images/web-desk-health.png)
+
+##### 2. Admin & Interactive Tool Runner (`/admin`)
+![Code Engine MCP Server Admin & Tool Gates View](docs/images/web-desk-admin.png)
+
+##### 3. Tools Catalog & Inline Execution (`/tools`)
+![Code Engine MCP Server Tools Catalog](docs/images/web-desk-tools.png)
+
+##### 4. Client Hub & Protocol Showcase (`/clients/`)
+![Code Engine MCP Server Client Hub](docs/images/web-desk-clients.png)
+
+##### 5. Automated Self-Check Suite (`/test`)
+![Code Engine MCP Server Automated Self-Test](docs/images/web-desk-test.png)
+
+##### 6. Built-in Documentation & Reference (`/help`)
+![Code Engine MCP Server Documentation](docs/images/web-desk-help.png)
 
 ---
 

@@ -7,9 +7,61 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-11
+
+Ported from the MCP reference server (see `internal/MCP-REFERENCE-PORTING-GUIDE.md`). Existing tools, arguments, and stdio configuration are unchanged.
+
+### Added
+
+- Web Desk uses the reference theme (Project, Light, Dark) on every page, including `/clients/`, with the Code Engine logo from the VS Code extension sidebar icon.
+- Admin tabs: Users (create, change password and roles, delete), API keys, Tool gates (grouped, per-tool scope override, lock, disable, filter), Events (choose announced types, timers, log line, live stream), Samples (generate traffic, stop server).
+- Log page tabs: Counters, Errors (expandable detail), Trace, Audit trail, each with a filter.
+- **Transports** — streamable HTTP (`/mcp`), legacy SSE (`/sse`, `/message`), server card at `/.well-known/mcp/server-card.json`, selected with `MCP_TRANSPORT`. Loopback bind by default, `Host` and `Origin` validation, 1 MB body limit.
+- **Tool metadata** — `annotations` and `outputSchema` on every tool, `structuredContent` with a `next` hint on every result.
+- **Groups** (`groups/list`, `groups/get`) — 17 groups; clients that negotiate the extension see only `describe_server` and `get_schema` in `tools/list`.
+- **Resources, prompts, skills** — `ce://projects`, `ce://runtime`, `schema://tools`, project templates, three prompts, three skills.
+- **Tool failure metadata** (`io.modelcontextprotocol/toolFailure`) with class, code, correlation id, and retry guidance. HTTP 404 maps to `resource_not_found`, 409 to `conflict`.
+- **Auth** — modes `off`/`write`/`all`, scopes `read`/`write`/`admin`, API keys, local users, per-tool gates and locks, call trace, rate limit. Admin tools always need an admin credential. No default admin password.
+- **Operator tools** — `describe_server`, `get_schema`, `get_settings`, `update_settings`, `list_users`, `create_user`, `delete_user`, `list_api_keys`, `issue_api_key`, `revoke_api_key`, `set_auth_mode`, `set_tool_gate`, `generate_traffic`, `push_log`, `start_timer`, `push_timer`, `stop_timer`, `set_events`, `set_mqtt` (108 tools in total).
+- **Idempotency** — optional `idempotency_key` on `ce_create_*` and `icr_create_namespace`.
+- **Events, tasks, MQTT** — `events/*`, `tasks/*`, webhook and MQTT publishing.
+- **Web Desk** — `/health`, `/tools`, `/test`, `/help`, `/admin`, `/log`, and a client hub at `/clients/`.
+- **Tests** — `npm run test:tools` and `npm run test:idempotency` (local fixture through `CODE_ENGINE_BASE_URL`, loopback only).
+
+- **Desk polish** — Dark is the default theme. The Tools page has a **Try** button per tool (editable JSON arguments, confirmation for destructive tools, result card; needs sign-in) and shows groups, extension (SEP) status, prompts, resources, templates and skills.
+- **Extensions switchboard** (Admin → Extensions) — turn groups, server card, skills, TTL caching and tasks on or off; a switched-off extension answers `-32601` (card: 404) and leaves the negotiated capabilities.
+- **Lock the desk** (Admin → Security, or `MCP_UI_AUTH=1`) — every desk page except Sign in needs an admin session; `/health?format=json`, assets and `/mcp` stay open.
+- **Config** (Admin → Config) — export settings (no secrets), import settings (validated before anything changes), export logs. New routes `/admin/settings/export`, `/admin/settings/import`, `/admin/log/export`.
+- **Data lab** (Admin → Samples) — load projects, then deploy, check or remove selected `examples/apps` as Code Engine applications using the public hello-world image. Names come only from the example list and an optional prefix.
+- `/test` runs a live self check (`/test?format=json` for scripts). `/help` documents every feature, endpoint, tab and environment variable.
+- **Expressive errors** — every failure says what happened, which argument, credential or setting is involved, and which tool or page fixes it (`next`, `failure_code`, `retry_after_seconds`). Arguments are checked against the tool's schema before it runs (missing, wrong type, bad enum, out of range, non-whole integer) with example arguments. Unknown tools, groups, event types, tasks, resources, prompts, skills and methods list the valid names. IBM Cloud 400/401/403/404/409/422/429/5xx, a missing `IBMCLOUD_API_KEY`, a missing or stopped Docker/Podman (`dependency_missing`) and network errors each get their own explanation. Code in `src/explain.ts` and `src/suggest.ts`.
+- **Test strips** (as in the reference server), all against a fake IBM Cloud and the built server, loopback only:
+  - `npm run test:protocol` (about 40 checks) — initialize, `tools/list` flat and grouped, groups, resources, prompts, skills, TTL metadata, server card, pages.
+  - `npm run test:ops` (about 60) — operator tools: who may call them, users, API keys, auth modes, tool gates, settings without secrets, MQTT validation.
+  - `npm run test:events` (about 55) — event stream, `push_log`, timers, `events/poll` cursors, webhook validation, tasks.
+  - `npm run test:errors` (about 190) — denials, argument validation, IBM Cloud failure matrix, missing key and runtime, protocol and HTTP errors, and a sweep of every tool called with no arguments.
+  - `npm run test:desk` (about 195) — every desk page, form, export/import, lock, extension switch, Try call, lab deploy. `npm run dev:desk` starts the same fixture for manual testing. `npm run test:all` runs every suite. Shared helpers in `scripts/lib/fixture.mjs` and `scripts/lib/harness.mjs`.
+
+### Fixed
+- `icr_list_*` tools were classified as write scope; they are read scope and belong to `registry-read`.
+- A project lookup no longer reports "not found in any region" when a region answered 401, 403, 5xx or failed on the network; it reports that cause. `ce_list_projects` throws the cause when every region fails and adds `warnings` for partial failures.
+- IAM token failures (400/401/403) are reported as an invalid or unauthorised API key, with the fix.
+- `set_events` fails on unknown event types (naming them and listing valid ones); `types:"*"` announces every type.
+
+### Changed
+- Local operator passwords need at least 8 characters and are stored as salted scrypt hashes (were unsalted SHA-256).
+- `src/index.ts` is now the entry point; the 89 domain tools moved unchanged to `src/legacy-tools.ts`.
+- Tools called without an `arguments` object now run with `{}` instead of failing with "Missing arguments".
+- `sync-versions.mjs` updates `src/version.ts`.
+- Added `zod` ^4.6.7 as an explicit dependency and raised `@modelcontextprotocol/sdk` to ^1.32.2. `npm audit --omit=dev` reports no vulnerabilities.
+
+### Not changed
+- The bundled VS Code extension server (`vscode-extension/server`) still ships 1.5.0 until it is rebuilt.
+
 ## [1.5.0] - 2026-07-04
 
 ### Added
+
 - **Code Engine Resource Tree** — a native VS Code tree in the IBM Code Engine sidebar that lists your projects and, under each, its applications, jobs, builds, secrets, and config maps. Apps show a live status dot (green = ready, yellow = pending) and open in the browser on click.
   - Inline / context-menu actions: **App** (Open in Browser, View Logs, View Events, Restart, Delete); **Build** (View Build, Delete); **Job / Secret / Config Map** (Delete).
   - Title-bar **Refresh** button re-loads the whole tree; the tree also auto-refreshes when the API key changes.

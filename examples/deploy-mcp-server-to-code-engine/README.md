@@ -592,8 +592,9 @@ Calls `ce_update_application` with the new `env_vars`. Code Engine does a rollin
 
 ---
 
-## Author/Developer
+## Author
 
-Markus van Kempen  
-Email: `markus.van.kempen@gmail.com` | `mvankempen@ca.ibm.com`  
-Website: [markusvankempen.github.io](https://markusvankempen.github.io/)
+**Author:** Markus van Kempen
+**Website:** [markusvankempen.github.io](https://markusvankempen.github.io/)
+**Repository:** [github.com/markusvankempen/code-engine-mcp-server](https://github.com/markusvankempen/code-engine-mcp-server)
+*No bug too small, no syntax too weird.*

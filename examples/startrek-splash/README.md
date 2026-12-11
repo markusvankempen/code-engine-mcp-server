@@ -262,3 +262,12 @@ Restart the MCP server after changing env.
 - [provenance-addon/README.md](https://github.com/markusvankempen/code-engine-mcp-server/blob/main/provenance-addon/README.md)
 - [provenance-addon/PROVENANCE-CHAT-COMMANDS.md](https://github.com/markusvankempen/code-engine-mcp-server/blob/main/provenance-addon/PROVENANCE-CHAT-COMMANDS.md) — full prompt catalog
 - [provenance-addon/visualizer.html](https://github.com/markusvankempen/code-engine-mcp-server/blob/main/provenance-addon/visualizer.html) — inspect receipts in a browser
+
+---
+
+## Author
+
+**Author:** Markus van Kempen
+**Website:** [markusvankempen.github.io](https://markusvankempen.github.io/)
+**Repository:** [github.com/markusvankempen/code-engine-mcp-server](https://github.com/markusvankempen/code-engine-mcp-server)
+*No bug too small, no syntax too weird.*

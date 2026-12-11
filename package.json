@@ -1,7 +1,7 @@
 {
   "name": "code-engine-mcp-server",
   "mcpName": "io.github.markusvankempen/code-engine-mcp-server",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "IBM Code Engine MCP Server - deploy containers to IBM Cloud Code Engine from Cursor, Copilot, Claude, and Cline using natural language",
   "repository": {
     "type": "git",
@@ -24,6 +24,15 @@
     "start": "node build/simple-client.js",
     "prepare": "npm run build",
     "test": "node --experimental-vm-modules node_modules/.bin/jest",
+    "test:tools": "node scripts/verify-tools.mjs",
+    "test:idempotency": "node scripts/test-idempotency.mjs",
+    "test:desk": "node scripts/test-desk.mjs",
+    "test:errors": "node scripts/test-errors.mjs",
+    "test:protocol": "node scripts/test-protocol.mjs",
+    "test:events": "node scripts/test-events.mjs",
+    "test:ops": "node scripts/test-ops.mjs",
+    "test:all": "npm run build && node scripts/verify-tools.mjs && node scripts/test-idempotency.mjs && node scripts/test-protocol.mjs && node scripts/test-ops.mjs && node scripts/test-events.mjs && node scripts/test-errors.mjs && node scripts/test-desk.mjs",
+    "dev:desk": "node scripts/dev-desk.mjs",
     "test:provenance-write": "node scripts/test-provenance-write.mjs",
     "dashboard": "node dashboard/serve-dashboard.mjs",
     "deploy:starwars-provenance": "node scripts/deploy-starwars-provenance.mjs",
@@ -89,14 +98,16 @@
   "license": "Apache-2.0",
   "files": [
     "build/",
+    "clients/",
     "docs/",
     "README.md",
     "LICENSE"
   ],
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "axios": "^1.7.0",
-    "dotenv": "^17.4.2"
+    "dotenv": "^17.4.2",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/jest": "^30.0.0",

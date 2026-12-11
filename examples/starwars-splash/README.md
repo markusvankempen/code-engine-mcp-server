@@ -175,7 +175,7 @@ When `PROVENANCE_ENABLED=true`, `proc_build_push_deploy` returns signed receipt 
 
 ## Author
 
-Markus van Kempen  
-Email: `markus.van.kempen@gmail.com` | `mvankempen@ca.ibm.com`  
-Website: [markusvankempen.github.io](https://markusvankempen.github.io/)  
-Developer
+**Author:** Markus van Kempen
+**Website:** [markusvankempen.github.io](https://markusvankempen.github.io/)
+**Repository:** [github.com/markusvankempen/code-engine-mcp-server](https://github.com/markusvankempen/code-engine-mcp-server)
+*No bug too small, no syntax too weird.*

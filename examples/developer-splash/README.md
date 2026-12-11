@@ -59,3 +59,12 @@ If you prefer to see how the assistant works step-by-step, try this conversation
 - nginx:alpine is used — extremely small image (~8 MB).
 - The `sed` command uses `[[:space:]]*` (POSIX character class) instead of a fixed number of spaces. nginx:alpine's `default.conf` uses inconsistent whitespace, so exact-string patterns like `'listen  80;'` silently fail — use the portable form.
 - No `USER` instruction is needed for nginx:alpine (it drops to a non-root worker process automatically).
+
+---
+
+## Author
+
+**Author:** Markus van Kempen
+**Website:** [markusvankempen.github.io](https://markusvankempen.github.io/)
+**Repository:** [github.com/markusvankempen/code-engine-mcp-server](https://github.com/markusvankempen/code-engine-mcp-server)
+*No bug too small, no syntax too weird.*
