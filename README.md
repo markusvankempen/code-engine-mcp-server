@@ -432,6 +432,7 @@ MCP_TRANSPORT=http ADMIN_PASSWORD='choose-a-long-password' npx code-engine-mcp-s
 
 | Area | Detail |
 | :--- | :--- |
+| Tool Profiles | Curated profiles (`MCP_TOOL_PROFILE=core\|developer\|all`) and group filtering (`MCP_ENABLED_GROUPS`) reduce prompt token overhead in IDEs (Cursor, VS Code, Claude Desktop, Copilot). |
 | Tool metadata | Every tool has `annotations` (read-only, destructive, idempotent, open-world), an `outputSchema`, and `structuredContent` with a `next` hint. |
 | Groups (SEP-2084) | 17 groups such as `apps-read`, `apps-write`, `jobs-write`, `config-write`, `workflows`. A client that declares the groups extension sees only `describe_server` and `get_schema` in `tools/list`, then calls `groups/list` and `groups/get`. |
 | Resources, prompts, skills | `ce://projects`, `ce://runtime`, `schema://tools`, templates `ce://projects/{project}[/apps]`; prompts `deploy_container_to_code_engine`, `diagnose_failing_app`, `review_project_costs`; skills via `skills/list` and `skills/get`. |
@@ -440,6 +441,13 @@ MCP_TRANSPORT=http ADMIN_PASSWORD='choose-a-long-password' npx code-engine-mcp-s
 | Idempotency | `ce_create_*` and `icr_create_namespace` accept `idempotency_key` (8-128 chars). A repeat with the same key and arguments returns the first result, marked `idempotent_replay`. Failures are not cached. The cache is in memory and per server process. |
 | Events, timers, tasks | `events/list`, `events/poll`, `events/stream`, webhooks, optional MQTT publishing, and `tasks/*` for long calls. |
 | Operator tools | `describe_server`, `get_schema`, `get_settings`, `update_settings`, users, API keys, `set_tool_gate`, `generate_traffic`, timers, `set_events`, `set_mqtt`. |
+
+**Tool Profiles for IDEs (Prompt Token Optimization).** To prevent overwhelming LLMs and save context tokens in IDEs like Cursor and Copilot, choose a profile or group filter:
+- **`MCP_TOOL_PROFILE=core` (~23 tools):** Essential workflows (`proc_build_push_deploy`, `proc_setup_custom_domain`), container build/push/run, projects, apps, and secrets.
+- **`MCP_TOOL_PROFILE=developer` (~45 tools):** Core tools plus full Jobs, ConfigMaps, Builds, App Revisions, and Dockerfile scaffolding.
+- **`MCP_TOOL_PROFILE=all` (108 tools, default):** Full granular API catalog.
+- **`MCP_ENABLED_GROUPS=workflows,apps-write,projects-read`:** Whitelist specific groups.
+*Note: Any non-advertised tool can still be inspected via `get_schema` and called on demand.*
 
 **Credentials.** Set `ADMIN_USERNAME` (default `admin`) and `ADMIN_PASSWORD`. There is no default password: without `ADMIN_PASSWORD` nobody can sign in as admin. A stdio server presents `MCP_API_KEY`, or `MCP_USERNAME` and `MCP_PASSWORD`, to itself. `MCP_ALLOWED_HOSTS` adds accepted `Host` values when you publish the server behind a proxy. Terminate TLS in front of any non-loopback deployment.
 
