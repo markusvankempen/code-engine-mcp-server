@@ -10,7 +10,7 @@ Also: deploy to code engine, ibm ce mcp, ai deploy containers, copilot mcp serve
 
 **MCP server for IBM Code Engine — build, push, and deploy containers from Cursor, Copilot, Claude, and Cline using natural language.**
 
-> **Current release: v1.6.0** — Operator Web Desk UI (`/admin`, `/tools`, `/health`, `/test`, `/log`, `/help`, `/clients/`), 108 tools across 17 groups, streamable HTTP (`/mcp`) & SSE (`/sse`) transports, structured outputs with next-step hints, idempotency keys, Data Lab sample deployments, live system diagnostics & restart controls, and full SEP-2640 Skills compliance.
+> **Current release: v1.7.1** — Tool Profiles (`MCP_TOOL_PROFILE=core|developer|all`) & group filtering for IDE token optimization, Admin Desk Profile & Logging controls, 9 agentic Code Engine skills (CRUD, batch jobs, registry/image management, teardown & cleanup, lifecycle), Inspector compatibility (`logging/setLevel`, `resources/subscribe`), and 108 tools across 17 groups.
 
 **Search terms:** `code-engine-mcp` · `ibm-code-engine` · `ibm-cloud` · `ibm-container-registry` · `mcp-server` · `model-context-protocol` · `cursor` · `github-copilot` · `claude-desktop` · `cline` · `docker` · `podman` · `serverless` · `container-deployment` · `typescript` · `npx` · `ai-agents` · `devops` · `cloud-native` · `watsonx-orchestrate`
 
@@ -22,7 +22,7 @@ Also: deploy to code engine, ibm ce mcp, ai deploy containers, copilot mcp serve
 ---
 
 [![MCP](https://img.shields.io/badge/MCP-Server-blue)](https://github.com/markusvankempen/code-engine-mcp-server)
-[![Release](https://img.shields.io/badge/release-v1.6.0-blue)](https://github.com/markusvankempen/code-engine-mcp-server/blob/main/CHANGELOG.md#160---2026-12-11)
+[![Release](https://img.shields.io/badge/release-v1.7.1-blue)](https://github.com/markusvankempen/code-engine-mcp-server/blob/main/CHANGELOG.md#171---2026-12-11)
 [![IBM Cloud](https://img.shields.io/badge/IBM%20Cloud-Code%20Engine-1261FE)](https://cloud.ibm.com/codeengine/overview)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18-339933?logo=nodedotjs&logoColor=white)](#prerequisites)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://github.com/markusvankempen/code-engine-mcp-server/blob/main/LICENSE)

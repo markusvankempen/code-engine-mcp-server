@@ -7,6 +7,15 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-11
+
+### Added
+- **Tool Profiles & IDE Optimization** — Configurable tool filtering via `MCP_TOOL_PROFILE` (`core` ~23 tools, `developer` ~45 tools, `all` 108 tools) and `MCP_ENABLED_GROUPS` to reduce prompt token overhead by up to 22,000 tokens per turn in Cursor, VS Code, and Claude Desktop.
+- **Admin Desk Profile & Logging UI** — Live controls on `/admin` to toggle active tool profiles, custom group filters, and server logging severity levels (`debug`, `info`, `notice`, `warning`, `error`, `critical`).
+- **Expanded SEP-2640 Skills (9 Skills)** — Added skills for `manage-container-registry-and-images`, `teardown-and-cleanup-resources`, `manage-application-lifecycle`, `run-batch-job`, `configure-secrets-and-configmaps`, and `cost-and-quota-optimization`.
+- **MCP Inspector & Protocol Methods** — Added complete JSON-RPC protocol support for `logging/setLevel`, `resources/subscribe`, `resources/unsubscribe`, `completion/complete`, and `ping`.
+- **Test Suite** — Added `npm run test:profiles` verifying tool profile scoping and group whitelisting (209 automated checks in total).
+
 ## [1.6.0] - 2026-12-11
 
 Ported from the MCP reference server (see `internal/MCP-REFERENCE-PORTING-GUIDE.md`). Existing tools, arguments, and stdio configuration are unchanged.
