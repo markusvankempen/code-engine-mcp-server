@@ -1,3 +1,5 @@
+<img src="../images/logo.png" alt="IBM Code Engine MCP" width="64" align="right">
+
 # Code Engine MCP Client
 
 A standalone command-line client for interacting with IBM Code Engine and Docker/Podman through the MCP (Model Context Protocol) server.

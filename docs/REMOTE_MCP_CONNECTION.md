@@ -1,3 +1,5 @@
+<img src="../images/logo.png" alt="IBM Code Engine MCP" width="64" align="right">
+
 # Connect to the IBM Code Engine MCP Servers
 
 Two MCP server options are available:

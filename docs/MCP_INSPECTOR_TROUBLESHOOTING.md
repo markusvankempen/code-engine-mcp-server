@@ -1,3 +1,5 @@
+<img src="../images/logo.png" alt="IBM Code Engine MCP" width="64" align="right">
+
 # Troubleshooting with the MCP Inspector
 
 The [MCP Inspector](https://github.com/modelcontextprotocol/inspector) is an interactive browser UI that lets you connect directly to any MCP server, browse its tools, run them manually, and inspect the raw JSON-RPC traffic. This is the fastest way to verify your `code-engine-mcp-server` is working correctly — without needing a full AI assistant session.

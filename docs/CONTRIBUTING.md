@@ -1,3 +1,5 @@
+<img src="../images/logo.png" alt="IBM Code Engine MCP" width="64" align="right">
+
 # Contributing to IBM Code Engine MCP Server
 
 First off, thank you for considering contributing! The `code-engine-mcp-server` project is an open-source initiative to enable AI-driven deployment for IBM Code Engine. We welcome contributions from the community.

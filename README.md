@@ -6,7 +6,7 @@ Also: deploy to code engine, ibm ce mcp, ai deploy containers, copilot mcp serve
 
 # IBM Code Engine MCP Server
 
-![Code Engine MCP Server — IBM Cloud rocket and container logo](https://github.com/markusvankempen/code-engine-mcp-server/raw/main/images/code_engine_mcp_logo.png)
+<p align="center"><img src="https://github.com/markusvankempen/code-engine-mcp-server/raw/main/images/logo.png" alt="IBM Code Engine MCP Server logo" width="128" height="128"></p>
 
 **MCP server for IBM Code Engine — build, push, and deploy containers from Cursor, Copilot, Claude, and Cline using natural language.**
 
@@ -95,7 +95,7 @@ Here is an example interaction from a real session:
 > "I have an app in the `developer-splash` folder. Deploy it to my Code Engine project."
 
 **Assistant's Autonomous Thought Process:**
-1. *Discovery:* "Let me check what projects and namespaces exist... Found project `markus-app-v2-toronto` and namespace `mvk-code-engine`."
+1. *Discovery:* "Let me check what projects and namespaces exist... Found one project, `my-project`, and the ICR namespace `my-namespace`."
 2. *Prerequisites:* "No pull secret in this project yet. I'll get the API key from the `.env` file and create the secret `icr-pull-secret`."
 3. *Execution:* "Now I'll run the full pipeline: build → push → deploy → wait."
 4. *Validation:* "It's deployed but stuck at 'deploying'. Let me check the logs... The container is running but the readiness probe is failing."
@@ -440,12 +440,13 @@ MCP_TRANSPORT=http ADMIN_PASSWORD='choose-a-long-password' npx code-engine-mcp-s
 | Auth modes | `off` (default), `write`, `all`. Scopes: `read`, `write`, `admin`. Admin tools (`set_auth_mode`, `issue_api_key`, `update_settings`, ...) need an admin credential even when auth is off. |
 | Idempotency | `ce_create_*` and `icr_create_namespace` accept `idempotency_key` (8-128 chars). A repeat with the same key and arguments returns the first result, marked `idempotent_replay`. Failures are not cached. The cache is in memory and per server process. |
 | Events, timers, tasks | `events/list`, `events/poll`, `events/stream`, webhooks, optional MQTT publishing, and `tasks/*` for long calls. |
-| Operator tools | `describe_server`, `get_schema`, `get_settings`, `update_settings`, users, API keys, `set_tool_gate`, `generate_traffic`, timers, `set_events`, `set_mqtt`. |
+| Operator tools | `describe_server`, `get_schema`, `get_settings`, `update_settings`, users, API keys, `set_tool_gate`, `get_tool_controls`, `set_tool_scope`, `set_tool_lock`, `set_tool_profile`, `set_rate_limit`, `set_audit_mode`, `set_log_level`, `update_user`, `generate_traffic`, timers, `set_events`, `set_mqtt`. |
 
 **Tool Profiles for IDEs (Prompt Token Optimization).** To prevent overwhelming LLMs and save context tokens in IDEs like Cursor and Copilot, choose a profile or group filter:
 - **`MCP_TOOL_PROFILE=core` (~23 tools):** Essential workflows (`proc_build_push_deploy`, `proc_setup_custom_domain`), container build/push/run, projects, apps, and secrets.
-- **`MCP_TOOL_PROFILE=developer` (~45 tools):** Core tools plus full Jobs, ConfigMaps, Builds, App Revisions, and Dockerfile scaffolding.
-- **`MCP_TOOL_PROFILE=all` (108 tools, default):** Full granular API catalog.
+- **`MCP_TOOL_PROFILE=developer` (~45 tools, default):** Core tools plus full Jobs, ConfigMaps, Builds, App Revisions, and Dockerfile scaffolding.
+- **`MCP_TOOL_PROFILE=all` (116 tools):** Full granular API catalog.
+- The **server card** (`/.well-known/mcp/server-card.json`) reports the active profile under `_meta["io.github.markusvankempen/code-engine-mcp-server"].toolProfile` (`active`, `available`). It never lists tool names.
 - **`MCP_ENABLED_GROUPS=workflows,apps-write,projects-read`:** Whitelist specific groups.
 *Note: Any non-advertised tool can still be inspected via `get_schema` and called on demand.*
 
@@ -457,7 +458,7 @@ MCP_TRANSPORT=http ADMIN_PASSWORD='choose-a-long-password' npx code-engine-mcp-s
 npm run build
 npm run test:tools        # registration, groups, auth, HTTP extensions
 npm run test:idempotency  # create replay against a local fixture (CODE_ENGINE_BASE_URL, loopback only)
-npm run test:protocol     # ~40 checks: initialize, tools/list, groups, resources, prompts, skills, TTL, server card
+npm run test:protocol     # ~60 checks: initialize, tools/list, groups, resources, subscriptions, completions, prompts, skills, TTL, server card
 npm run test:ops          # ~60 checks: users, keys, auth modes, gates, settings without secrets, MQTT validation
 npm run test:events       # ~55 checks: event stream, timers, poll cursors, webhooks, tasks
 npm run test:errors       # ~190 checks: every failure names the cause and the fix
@@ -472,8 +473,8 @@ npm run dev:desk          # the desk on 127.0.0.1:8080 against a fake IBM Cloud,
 | :--- | :--- | :--- |
 | **Dark Theme by Default** | Header picker (Dark / Light / Project) | Clean modern theme matching the reference architecture across all desk and client views |
 | **Run a Tool & Gates** | `/admin#run` & `/admin#gates` | Interactive JSON argument runner, access tiers, per-tool scope overrides, and lock controls |
-| **Tools Explorer** | `/tools` | Live catalog of all 108 tools, groups, prompts, resources, skills, and inline **Try** executor |
-| **Data Lab Samples** | `/admin#samples` | Deploy, verify, or teardown sample applications to IBM Code Engine with live logs |
+| **Tools Explorer** | `/tools` | Live catalog of all 116 tools, groups, prompts, resources, skills, and inline **Try** executor |
+| **Data Lab Samples** | `/admin#samples` | Deploy, verify, or teardown the sample applications (Hello World App, Developer splash, Star Wars splash, Star Trek splash, Deploy MCP Server) on IBM Code Engine with live logs |
 | **System Diagnostics** | `/admin#system` | Real-time CPU/load, memory/heap, disk usage diagnostics, and server restart/stop actions |
 | **Extension Switchboard** | `/admin#extensions` | Toggle groups, server cards, skills, TTL caching, and background tasks |
 | **Desk Lock / Security** | `/admin#security` | Lock the desk so every page needs sign-in (`MCP_UI_AUTH=1` starts locked) |

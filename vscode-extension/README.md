@@ -1,3 +1,5 @@
+<p align="center"><img src="https://github.com/markusvankempen/code-engine-mcp-server/raw/main/images/logo.png" alt="IBM Code Engine MCP logo" width="128" height="128"></p>
+
 # IBM Code Engine MCP — VS Code Extension
 
 > **v1.5.0** — Same release as `code-engine-mcp-server@1.5.0`: **Code Engine Resource Tree** in the sidebar (projects → apps, jobs, builds, secrets, config maps with inline Open/Logs/Events/Restart/Delete actions), Activity sidebar view, and 8 new operational tools (system events, build-run logs, app restart, job resubmit/cancel, project quotas).
@@ -128,11 +130,50 @@ Restart the MCP server after changing env. Without `MCP_ACTIVITY_ENABLED=true`, 
 
 **Browser (standalone):** the extension dashboard is the recommended path. If your workspace includes `dashboard/` (full server source), run `npm run dashboard` → http://localhost:8767/
 
+### 7. Connection Setup, Inspector, Lab Samples, Install and remote servers
+
+All of these are available from the sidebar (**Status** section), the Quick Menu, and the Command Palette.
+
+| Feature | Command | What it does |
+|---|---|---|
+| **Connection Setup** | `Connection Setup` (also `Configure Remote MCP Server`) | Guided panel: local or remote, transport (stdio / Streamable HTTP / SSE), credentials, and a test that shows who supplies the IBM Cloud API key. |
+| **Server Admin** | `Server Admin` | Manage a **remote** (or locally hosted HTTP) server over its admin tools with the credential saved in Connection Setup: **auth mode**, **tool profile and groups**, **per-tool scope** (`default/read/write/pii/admin`), **gate** (enable/disable) and **lock** for every tool, **rate limit**, **log level and call trace**, **users** (create, change scopes or password, delete), **API keys** (issue — the secret is shown once — and revoke), **events** and **MQTT**, and sending your saved IBM Cloud API key to the server. Needs a credential with `admin` scope and a server that includes the admin tools (v1.8+; `get_settings` and the user/key tools work on older ones). The server's own admin tools are never gate-able here, so you cannot lock yourself out. Destructive actions and "auth mode off" ask for confirmation. A local stdio server has no credential channel, so run it with `MCP_TRANSPORT=http` and add it as a remote. |
+| **Install MCP in IDE** | `Install MCP in this IDE` | Writes a Code Engine entry to the IDE's `mcp.json` (VS Code, Cursor or Windsurf — auto-detected). Choose `npx`, the bundled server, or the configured remote server. Secrets are written as `${input:…}` / `${env:…}` placeholders. Existing entries are replaced only after confirmation. |
+| **MCP Inspector** | `Open MCP Inspector` | Built-in inspector modeled on `@modelcontextprotocol/inspector`: connect over stdio, Streamable HTTP or SSE, then browse and call **Tools** (schema-generated forms or raw JSON), list **Resources** and **Prompts**, view **History**, raw **Messages** (JSON-RPC) and **Server Info**. |
+| **Lab Samples** | `Open Lab Samples` | The "Data Lab Samples" catalog from the MCP web desk: check or remove sample apps on a local or remote server. **Quick deploy** creates the app from IBM's public `icr.io/codeengine/helloworld` placeholder image (it does *not* contain the sample's own page). **Build from source** (a local stdio server, or a remote URL on this machine such as `http://127.0.0.1:8080/mcp`; developer-splash, starwars-splash, startrek-splash) builds the bundled Dockerfile with Podman/Docker, pushes it to your ICR namespace and deploys it via `proc_build_push_deploy`; it offers a dry run. **Suggest from my account** (also runs when you pick a project) fills the ICR host, namespace, pull secret and tag: it reads the registry host and namespace from a sample that is already deployed from ICR, else from the project's region and `icr_list_namespaces`; lists the project's registry secrets; and checks `icr_list_images` for images that are already pushed, suggesting the next free tag so earlier images are kept. Automatic suggestions never overwrite what you typed. Removal and builds ask for confirmation. |
+| **MCP Web UI** | `Open MCP Web UI` | Opens the MCP desk (`/health`, `/tools`, `/test`, `/help`, `/admin`, `/log`, `/clients/`) in your browser — on your remote server, or on a local desk started with `npx code-engine-mcp-server@latest` (the bundled server does not include the desk). The local desk binds to `127.0.0.1` with a generated admin password. |
+| **Official Inspector** | `Launch Official MCP Inspector` | Runs `npx @modelcontextprotocol/inspector` in a terminal task (Node 22+). Credentials are **not** passed on the command line; enter them in the inspector UI. |
+
+#### Connection Setup panel
+
+1. **Transport** — **Local · stdio** (the extension starts the server), **Remote · Streamable HTTP** (endpoint usually `/mcp`), or **Remote · HTTP + SSE (legacy)** (endpoint usually `/sse`; the server announces its `/message` URL and credentials are only sent to the same origin).
+2. **Details & credentials** — for remote: URL (HTTPS, or http for localhost) and authentication: *none*, *API key* (`Authorization: Bearer mcpk_…`), *username & password* (HTTP Basic) or a *custom header*. Credentials live in VS Code SecretStorage and are never displayed again.
+3. **Save & test** — connects, lists tools and (when the server supports `describe_server`) reports the auth mode, who you are signed in as, and **whether the server already has its own IBM Cloud API key**.
+
+**Who supplies the IBM Cloud API key?**
+
+| Connection | Key comes from | Notes |
+|---|---|---|
+| Local stdio | The extension (SecretStorage) | A stdio server only sees the environment the extension passes it. |
+| Remote, server has `IBMCLOUD_API_KEY` | The server | The test reports this; the extension sends nothing. |
+| Remote, server has no key | Your choice | Set `IBMCLOUD_API_KEY` on the server (or Admin → IBM Cloud), **or** use **Send my saved API key to the server…** (needs an admin credential; held in server memory only; asks for confirmation first). |
+
+**Verify IBM Cloud access** calls `ce_list_projects` to prove the whole chain works. The Inspector header also switches between *Local (stdio)*, *Remote (Streamable HTTP)* and *Remote (SSE)*. OAuth flows are not implemented.
+
+
+
 ---
 
 ## Quick start examples
 
-The **Quick Start** tab in the sidebar has ready-to-use prompts. Here are a few highlights:
+The **Quick Start** tab in the sidebar has ready-to-use prompts. Every prompt has two buttons:
+
+- **Ask AI Assistant** opens the chat with the prompt filled in. If your IDE cannot do that, the extension copies the prompt to the clipboard instead and tells you to paste it.
+- **Copy** always copies the prompt to the clipboard. Use it in IDEs where the chat box is not pre-filled (for example Bob).
+
+The prompts are generic: none names your projects or apps. Where a project or app is needed, the prompt asks the assistant to list them and ask you which one to use. Prompts that mention `examples/developer-splash`, `examples/starwars-splash` or `examples/startrek-splash` are rewritten to the absolute path of the sample **bundled with the extension**, so they work even when your workspace has no `examples/` folder.
+
+Here are a few highlights:
 
 ### 🔍 Discover your environment
 > *"List all my Code Engine projects and then show me all the running apps in each project."*
@@ -140,17 +181,18 @@ The **Quick Start** tab in the sidebar has ready-to-use prompts. Here are a few 
 ### 🚀 Developer Splash Page — one-shot deploy
 
 Example: [examples/developer-splash](https://github.com/markusvankempen/code-engine-mcp-server/tree/main/examples/developer-splash)
-> *"I have an app in the examples/developer-splash folder. Please build it for linux/amd64, push it to my ICR namespace, and deploy it to my Code Engine project. If I don't have a pull secret, create one using my API key first. Let me know when it's live!"*
+> *"I have an app in the examples/developer-splash folder. Please build it for linux/amd64, push it to my ICR namespace, and deploy it to my Code Engine project (list my projects and ask me which one if there is more than one). If I don't have a pull secret, create one using my API key first. Let me know when it's live!"*
 
-Or step by step:
-1. *"Can you validate the Dockerfile in examples/developer-splash to ensure it's compatible with Code Engine?"*
-2. *"Please build the examples/developer-splash app and push it to my IBM Container Registry."*
-3. *"Deploy the developer-splash image to my Code Engine project. Check if I have a registry pull secret first, and create one if needed."*
+Or step by step: validate the Dockerfile, build and push to your IBM Container Registry, then deploy (the assistant checks for a registry pull secret and creates one if needed).
 
-### ⭐ Star Wars Splash Page — one-shot deploy
+### ⭐ Star Wars Splash Page and 🖖 Star Trek Splash Page
 
-Example: [examples/starwars-splash](https://github.com/markusvankempen/code-engine-mcp-server/tree/main/examples/starwars-splash)
-> *"I have a Star Wars splash page in examples/starwars-splash. Please build it for linux/amd64, push it to my ICR namespace, and deploy it to my Code Engine project. If I don't have a pull secret, create one using my API key first. Let me know when it's live!"*
+Examples: [examples/starwars-splash](https://github.com/markusvankempen/code-engine-mcp-server/tree/main/examples/starwars-splash), [examples/startrek-splash](https://github.com/markusvankempen/code-engine-mcp-server/tree/main/examples/startrek-splash)
+
+Each has a one-shot deploy prompt and a build-and-push then deploy pair, for example:
+> *"I have a Star Trek splash page in examples/startrek-splash. Please build it for linux/amd64, push it to my ICR namespace, and deploy it to my Code Engine project (list my projects and ask me which one if there is more than one). If I don't have a pull secret, create one using my API key first. Let me know when it's live!"*
+
+Operations prompts (build runs, app events, job runs, restart, quotas) work the same way: they ask which project and app to use.
 
 ---
 
@@ -163,6 +205,11 @@ Example: [examples/starwars-splash](https://github.com/markusvankempen/code-engi
 | `codeEngineMcp.installMethod` | No | `bundled` | `bundled` (uses server shipped with extension) or `npx` (always pulls latest from npm) |
 | `codeEngineMcp.activityLiveRefresh` | No | `true` | Watch `events.jsonl` and auto-reload the Activity Dashboard |
 | `codeEngineMcp.provenanceLiveRefresh` | No | `false` | Watch provenance receipts and auto-reload the Receipt Visualizer |
+| `codeEngineMcp.remote.url` | No | `""` | Remote Code Engine MCP endpoint (HTTPS; http only for localhost). Token is stored in SecretStorage |
+| `codeEngineMcp.remote.transport` | No | `streamable-http` | `streamable-http` or `sse` (legacy) for the remote server |
+| `codeEngineMcp.remote.authType` | No | `bearer` | `none`, `bearer`, `basic` or `header` (secret stored in SecretStorage) |
+| `codeEngineMcp.remote.authHeaderName` | No | `Authorization` | Header name when `authType` is `header` |
+| `codeEngineMcp.desk.port` | No | `8080` | Port for the local MCP web desk (`127.0.0.1` only) |
 
 ---
 
@@ -207,5 +254,8 @@ npm run compile
 ```
 
 ```bash
-npm run package        # produces code-engine-mcp-<version>.vsix (matches package.json)
+npm run sync-server    # refresh the bundled server (server/ and server/docs/) from the repo root build
+npm run package        # runs sync-server, then produces code-engine-mcp-<version>.vsix (matches package.json)
 ```
+
+`npm run package` and `npm run publish:vsce` always run `sync-server` first, so the bundled server, its version and the Setup / Client guides opened from the sidebar match the repository. Packaging needs a current Node (20.19+ or 22+); older 20.x releases fail inside `vsce`.

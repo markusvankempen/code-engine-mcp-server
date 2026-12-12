@@ -1,3 +1,5 @@
+<img src="../images/logo.png" alt="IBM Code Engine MCP" width="64" align="right">
+
 # Setup Instructions for MCP Clients
 
 Follow these steps to connect any AI assistant to IBM Code Engine and Docker/Podman via the MCP server.
@@ -118,6 +120,10 @@ After installing:
 2. Paste your IBM Cloud API key and click **Save**
 3. Click **Configure MCP** — writes the server entry to the global `mcp.json`
 4. Click **Run Diagnostics** to confirm Node.js, the API key, and tool discovery are all ✅
+5. Use **Quick Start** for ready-made prompts. Each has **Ask AI Assistant** (fills the chat box) and **Copy** (copies the prompt to the clipboard; use it if your IDE, such as Bob, does not pre-fill the chat). The prompts never name your projects or apps; the assistant asks which to use.
+6. Optional: **Connection Setup** (local or remote server, credentials), **Open MCP Inspector**, **Lab Samples** (deploy or build the sample apps) and **Server Admin** are in the same sidebar.
+
+> Keep the extension current. Old versions (for example 1.5.0) have no Connection Setup, Inspector or Lab panels, bundle an old server, and cannot open the Setup and Client guides. Check the version in the Extensions view and reload the window after updating.
 
 > The extension stores the key in VS Code global settings — encrypted by the OS keychain, never in a plaintext file.
 
@@ -259,7 +265,7 @@ You don't need to know Docker or Code Engine commands. State your goal and the A
 **User:** *"I have an app in the `developer-splash` folder. Deploy it to my Code Engine project."*
 
 **Assistant's thought process:**
-1. *Discovery:* "Let me check what projects and namespaces exist… Found project `markus-app-v2-toronto` and namespace `mvk-code-engine`."
+1. *Discovery:* "Let me check what projects and namespaces exist… Found one project, `my-project`, and the ICR namespace `my-namespace`."
 2. *Prerequisites:* "No pull secret in this project yet. I'll create `icr-pull-secret` using the current API key."
 3. *Execution:* "Running the full pipeline: build → push → deploy → wait."
 4. *Validation:* "Stuck at 'deploying'. Checking logs… readiness probe failing."
@@ -281,6 +287,10 @@ echo $IBMCLOUD_API_KEY    # should print your key, not empty
 ```
 
 If empty, run `source .env` (from the repo root after filling in `.env`) or add the export to your shell profile.
+
+### Fewer tools than expected
+
+The server advertises the **`developer`** tool profile by default (about 45 tools). The other tools stay callable and `get_schema` describes them. To advertise everything set `MCP_TOOL_PROFILE=all` in the server environment, or use **Server Admin** → Tool profile (`set_tool_profile`). `core` is the smallest set.
 
 ### Tools show `undefined` or AI can't use them
 
