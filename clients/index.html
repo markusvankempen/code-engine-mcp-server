@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code Engine MCP clients</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="client.css">
+</head>
+<body>
+  <header>
+    <img src="icon.svg" alt="">
+    <div>
+      <h1>Connect a client</h1>
+      <p>Code Engine MCP · <code>code-engine-mcp-server</code></p>
+    </div>
+  </header>
+  <nav>
+    <a href="index.html" aria-current="page">Clients</a>
+    <a href="cursor.html">Cursor</a>
+    <a href="vscode.html">VS Code</a>
+    <a href="claude.html">Claude</a>
+    <a href="windsurf.html">Windsurf</a>
+    <a href="browser.html">Browser</a>
+    <a href="settings.html">Settings</a>
+  </nav>
+  <main>
+    <p class="lead">Paste one of these into an editor, or call the tools from the browser page.</p>
+    <p class="muted">Run <code>MCP_TRANSPORT=http npx code-engine-mcp-server</code> for a local desk at <code>http://127.0.0.1:8080</code>. Only bind another host behind TLS and authentication. Sign in at <code>/admin</code>. The IBM Cloud API key stays on the server.</p>
+
+    <a class="card" href="cursor.html">
+      <strong>Cursor</strong>
+      <span><code>~/.cursor/mcp.json</code> or <code>.cursor/mcp.json</code>. stdio through npx, or a hosted URL.</span>
+    </a>
+    <a class="card" href="vscode.html">
+      <strong>VS Code</strong>
+      <span>User or workspace <code>mcp.json</code>, with <code>type</code> set to <code>stdio</code> or <code>http</code>.</span>
+    </a>
+    <a class="card" href="claude.html">
+      <strong>Claude Desktop</strong>
+      <span>A local <code>npx</code> process, or <code>mcp-remote</code> when the desk is hosted.</span>
+    </a>
+    <a class="card" href="windsurf.html">
+      <strong>Windsurf</strong>
+      <span>One global file. A remote server uses <code>serverUrl</code>, not <code>url</code>.</span>
+    </a>
+    <a class="card" href="browser.html">
+      <strong>Browser</strong>
+      <span>List projects and applications, run any tool, and test event subscriptions, streams, and timers.</span>
+    </a>
+    <a class="card" href="settings.html">
+      <strong>Settings</strong>
+      <span><code>get_settings</code>, <code>update_settings</code> (IBM Cloud API key), and <code>set_auth_mode</code>. Saving needs an admin credential.</span>
+    </a>
+
+    <h2>Open these pages</h2>
+    <p>With the desk running, open <a href="/clients/">/clients/</a>. The browser page then calls <code>/mcp</code> on the same origin.</p>
+  </main>
+  <footer>
+    <a href="https://github.com/markusvankempen/code-engine-mcp-server">code-engine-mcp-server</a>
+    · <a href="https://markusvankempen.github.io/">markusvankempen.github.io</a>
+    · <a href="/health">Desk</a>
+    <div style="margin-top:0.4rem;font-size:0.85em;color:var(--muted);font-style:italic">No bug too small, no syntax too weird.</div>
+  </footer>
+</body>
+</html>

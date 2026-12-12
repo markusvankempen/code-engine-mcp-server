@@ -1,0 +1,130 @@
+/* Author: Markus van Kempen · https://markusvankempen.github.io/ */
+/* Shared desk colors. html[data-theme] is set before paint by theme.js. */
+
+:root,
+[data-theme="project"] {
+  color-scheme: light;
+  --ink: #0d1f24;
+  --muted: #4d6b72;
+  --paper: #f0f5f2;
+  --cream: #fafcf9;
+  --green: #0c7a60;
+  --green-dark: #064d3c;
+  --green-hover: #0a6650;
+  --lime: #b8e05a;
+  --coral: #e8633e;
+  --line: #c8d9d1;
+  --accent: #0c7a60;
+  --amber: #d97f06;
+  --header: rgba(250, 252, 249, .97);
+  --input: #fff;
+  --on-accent: #fff;
+  --code-bg: #062c23;
+  --code-fg: #cff0e0;
+  --code-accent: #b8e05a;
+  --danger-bg: #fff0ec;
+  --danger-fg: #b83a16;
+  --danger-line: #f0bba8;
+  --danger-wash: #fff4f1;
+  --warn-bg: #fffaeb;
+  --warn-fg: #8f3618;
+  --warn-line: #d97706;
+  --tag-coral-bg: #fce4dc;
+  --tag-coral-fg: #b83a16;
+  --tag-amber-bg: #fef0c4;
+  --tag-amber-fg: #714800;
+  --tag-amber-line: #e8c86a;
+  --help-bg: #e8f4ec;
+  --detail-pre-bg: #280906;
+  --detail-pre-fg: #ffcfc5;
+  --th-fg: #fff;
+  /* elevation */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.10), 0 2px 4px rgba(0,0,0,.06);
+  --radius: 10px;
+  --radius-lg: 14px;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --ink: #18232e;
+  --muted: #556070;
+  --paper: #f4f6f9;
+  --cream: #ffffff;
+  --green: #1a4fd6;
+  --green-dark: #1b3880;
+  --green-hover: #1c3faa;
+  --lime: #d6e8ff;
+  --coral: #d42020;
+  --line: #d0d8e4;
+  --accent: #1a4fd6;
+  --amber: #a84f06;
+  --header: rgba(255, 255, 255, .96);
+  --input: #fff;
+  --on-accent: #fff;
+  --code-bg: #192030;
+  --code-fg: #dce8f5;
+  --code-accent: #80bfff;
+  --danger-bg: #fef2f2;
+  --danger-fg: #b81c1c;
+  --danger-line: #fbbaba;
+  --danger-wash: #fef5f5;
+  --warn-bg: #fffbeb;
+  --warn-fg: #90400e;
+  --warn-line: #d97706;
+  --tag-coral-bg: #fde0e0;
+  --tag-coral-fg: #b81c1c;
+  --tag-amber-bg: #fef0c7;
+  --tag-amber-fg: #904008;
+  --tag-amber-line: #f8cc4a;
+  --help-bg: #eef4ff;
+  --detail-pre-bg: #192030;
+  --detail-pre-fg: #fbbaba;
+  --th-fg: #fff;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.09), 0 2px 4px rgba(0,0,0,.05);
+  --radius: 10px;
+  --radius-lg: 14px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #dff0ea;
+  --muted: #849e95;
+  --paper: #0e1814;
+  --cream: #162018;
+  --green: #2eb88a;
+  --green-dark: #0c2820;
+  --green-hover: #249970;
+  --lime: #c8f05a;
+  --coral: #ff7a5a;
+  --line: #243c32;
+  --accent: #2eb88a;
+  --amber: #edaf22;
+  --header: rgba(14, 24, 20, .96);
+  --input: #0e1814;
+  --on-accent: #041a12;
+  --code-bg: #091410;
+  --code-fg: #c8f0da;
+  --code-accent: #c8f05a;
+  --danger-bg: #38180e;
+  --danger-fg: #ffaea0;
+  --danger-line: #663020;
+  --danger-wash: #261410;
+  --warn-bg: #28220e;
+  --warn-fg: #edbe68;
+  --warn-line: #866520;
+  --tag-coral-bg: #38200e;
+  --tag-coral-fg: #ffaea0;
+  --tag-amber-bg: #2e2408;
+  --tag-amber-fg: #f0cc78;
+  --tag-amber-line: #64501a;
+  --help-bg: #182a22;
+  --detail-pre-bg: #180c0a;
+  --detail-pre-fg: #ffcfc5;
+  --th-fg: #dff0ea;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.22), 0 1px 2px rgba(0,0,0,.16);
+  --shadow-md: 0 4px 14px rgba(0,0,0,.32), 0 2px 5px rgba(0,0,0,.18);
+  --radius: 10px;
+  --radius-lg: 14px;
+}
