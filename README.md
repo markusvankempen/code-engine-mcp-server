@@ -722,8 +722,6 @@ The same pattern works for any `npx`-runnable MCP server — just swap the `--st
 code-engine-mcp-server/
 ├── build/                            # Compiled JavaScript output (dev repo)
 ├── docs/                             # API references, client guides, community files
-│   ├── API_CALL_SCENARIOS.md
-│   ├── CODE_ENGINE_API_REFERENCE.md
 │   ├── MCP_INSPECTOR_TROUBLESHOOTING.md
 │   ├── SETUP_INSTRUCTIONS.md
 │   ├── CODE_OF_CONDUCT.md
@@ -737,7 +735,6 @@ code-engine-mcp-server/
 │   ├── index.html                    # Activity + Deployments UI
 │   ├── serve-dashboard.mjs           # Local server on port 8767
 │   └── activity/live/events.jsonl    # Live tool-call log (gitignored runtime file)
-├── internal/                         # Internal release notes
 ├── src/                              # Main TypeScript source code
 ├── CHANGELOG.md                      # Release history
 ├── LICENSE                           # Project license
