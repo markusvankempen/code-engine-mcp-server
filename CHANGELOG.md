@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-12
+
 ### Added
 - **Admin tools for everything the desk can do over MCP** — eight new operator tools, all needing an admin credential: `get_tool_controls` (every tool with its group, default and effective scope, gate, lock and whether the profile advertises it), `set_tool_scope` (`default`, `read`, `write`, `pii`, `admin`), `set_tool_lock`, `set_tool_profile` (profile and groups), `set_rate_limit`, `set_audit_mode`, `set_log_level` and `update_user` (scopes or password). `get_settings` now also returns `toolProfile` and `logLevel`. `describe_server` stays open and cannot be gated, locked or re-scoped. 116 tools in total; `npm run test:ops` has 33 new checks (101 in total).
 - **`resources.subscribe`** — `initialize` now advertises `"resources": { "listChanged": true, "subscribe": true }`. `resources/subscribe` and `resources/unsubscribe` validate the URI (`ce://projects`, `ce://runtime`, `schema://tools`, `ce://projects/{project}`, `ce://projects/{project}/apps`, `skill://…`), track subscriptions per session (stdio, Streamable HTTP with `Mcp-Session-Id`, legacy SSE; max 100 per session) and the server pushes `notifications/resources/updated { uri }` over the session's stream when a successful write tool changes the resource (for example `ce_create_application` → `ce://projects/{project}/apps`). Subscriptions need a session and read access.

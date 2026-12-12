@@ -10,7 +10,7 @@ Also: deploy to code engine, ibm ce mcp, ai deploy containers, copilot mcp serve
 
 **MCP server for IBM Code Engine — build, push, and deploy containers from Cursor, Copilot, Claude, and Cline using natural language.**
 
-> **Current release: v1.7.1** — Tool Profiles (`MCP_TOOL_PROFILE=core|developer|all`) & group filtering for IDE token optimization, Admin Desk Profile & Logging controls, 9 agentic Code Engine skills (CRUD, batch jobs, registry/image management, teardown & cleanup, lifecycle), Inspector compatibility (`logging/setLevel`, `resources/subscribe`), and 108 tools across 17 groups.
+> **Current release: v1.8.0** — the `developer` tool profile is now the default (`MCP_TOOL_PROFILE=core|developer|all` to change it), the server card reports the active profile, new operator tools for the Admin desk (tool controls, scopes, locks, rate limit, audit, log level), `resources/subscribe` and `completion/complete`, SEP-2127 server card, a trimmed Lab sample list, and 116 tools across 17 groups. See the [CHANGELOG](CHANGELOG.md).
 
 **Search terms:** `code-engine-mcp` · `ibm-code-engine` · `ibm-cloud` · `ibm-container-registry` · `mcp-server` · `model-context-protocol` · `cursor` · `github-copilot` · `claude-desktop` · `cline` · `docker` · `podman` · `serverless` · `container-deployment` · `typescript` · `npx` · `ai-agents` · `devops` · `cloud-native` · `watsonx-orchestrate`
 
