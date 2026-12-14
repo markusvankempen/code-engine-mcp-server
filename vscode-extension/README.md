@@ -2,14 +2,17 @@
 
 # IBM Code Engine MCP — VS Code Extension
 
-> **v1.5.0** — Same release as `code-engine-mcp-server@1.5.0`: **Code Engine Resource Tree** in the sidebar (projects → apps, jobs, builds, secrets, config maps with inline Open/Logs/Events/Restart/Delete actions), Activity sidebar view, and 8 new operational tools (system events, build-run logs, app restart, job resubmit/cancel, project quotas).
+> **Extension v1.10.2** bundles **`code-engine-mcp-server` v1.8.0**. The extension and the server are versioned independently, so their numbers differ. Highlights: **Code Engine Resource Tree** in the sidebar, **MCP Inspector**, **Connection Setup** (local and remote servers), **Server Admin** (remote), **Lab** (deploy sample apps), **MCP Web UI**, **Install MCP** for VS Code, Cursor and Windsurf, and the `developer` tool profile as the server default. See the [server changelog](https://github.com/markusvankempen/code-engine-mcp-server/blob/main/CHANGELOG.md) for details.
+>
+> If the status bar or `describe_server` still reports an older server version (for example 1.5.0), run **Install MCP** again, or restart the MCP server from the extension so the bundled 1.8.0 copy is used. If you set **`installMethod`** to `npx`, the version comes from npm. The 1.8.0 package must be published before `npx` can fetch it.
 
 Deploy containerised apps to **IBM Code Engine** using natural language. This extension wires up the `code-engine-mcp-server` as an [MCP](https://modelcontextprotocol.io) server so any AI assistant running in your IDE (GitHub Copilot, Cline, Cursor, etc.) can build images, push them to IBM Container Registry, and deploy apps — all from a chat prompt.
 
 [![VS Code Marketplace](https://img.shields.io/badge/VS%20Code-Marketplace-007ACC?logo=visualstudiocode&logoColor=white)](https://marketplace.visualstudio.com/items?itemName=MarkusvanKempen.code-engine-mcp)
 [![Open VSX](https://img.shields.io/badge/Open%20VSX-Registry-C160EF?logo=eclipseide&logoColor=white)](https://open-vsx.org/extension/markusvankempen/code-engine-mcp)
 [![npm](https://img.shields.io/npm/v/code-engine-mcp-server.svg?label=npm)](https://www.npmjs.com/package/code-engine-mcp-server)
-[![Release](https://img.shields.io/badge/release-v1.5.0-blue)](https://github.com/markusvankempen/code-engine-mcp-server/blob/main/CHANGELOG.md#150---2026-07-04)
+[![Release](https://img.shields.io/badge/extension-v1.10.2-blue)](https://github.com/markusvankempen/code-engine-mcp-server/blob/main/CHANGELOG.md)
+[![Server](https://img.shields.io/badge/server-v1.8.0-blue)](https://github.com/markusvankempen/code-engine-mcp-server/blob/main/CHANGELOG.md#180---2026-12-12)
 
 ---
 
@@ -25,7 +28,7 @@ Once configured, you can talk to your AI assistant and say things like:
 
 The assistant calls the MCP tools behind the scenes — no CLI commands to remember.
 
-### Code Engine Resource Tree (v1.5.0)
+### Code Engine Resource Tree
 
 The **IBM Code Engine** sidebar now includes a native **Code Engine Resource Tree**:
 
